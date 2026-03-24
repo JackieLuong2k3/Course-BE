@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const Course = require("../models/Course");
+const LessonProgress = require("../models/LessonProgress");
 
 const createUser = async (req, res) => {
   try {
@@ -62,11 +63,86 @@ const enrollCourse = async (req, res) => {
 
 const getUserEnrolledCourses = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).populate("enrolledCourses");
+    const user = await User.findById(req.user.id).select("enrolledCourses");
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
-    res.json({ courses: user.enrolledCourses });
+
+    const courseIds = user.enrolledCourses || [];
+    if (courseIds.length === 0) {
+      return res.json({ courses: [] });
+    }
+
+    // "Populate" lesson progress via $lookup:
+    // - Course.lessons._id (ObjectId of lesson subdoc)
+    // - LessonProgress._id (we insert progress documents keyed by lessonId)
+    const courses = await Course.aggregate([
+      { $match: { _id: { $in: courseIds } } },
+      { $unwind: "$lessons" },
+      {
+        $lookup: {
+          from: LessonProgress.collection.name,
+          localField: "lessons._id",
+          foreignField: "_id",
+          as: "lessonProgress",
+        },
+      },
+      {
+        $set: {
+          "lessons.status": {
+            $ifNull: [
+              { $arrayElemAt: ["$lessonProgress.status", 0] },
+              "not-started",
+            ],
+          },
+        },
+      },
+      {
+        $set: {
+          "lessons.progress": {
+            $switch: {
+              branches: [
+                {
+                  case: { $eq: ["$lessons.status", "not-started"] },
+                  then: 0,
+                },
+                {
+                  case: { $eq: ["$lessons.status", "in-progress"] },
+                  then: 50,
+                },
+                {
+                  case: { $eq: ["$lessons.status", "completed"] },
+                  then: 100,
+                },
+              ],
+              default: 0,
+            },
+          },
+        },
+      },
+      { $project: { lessonProgress: 0 } },
+      {
+        $group: {
+          _id: "$_id",
+          doc: { $first: "$$ROOT" },
+          lessons: { $push: "$lessons" },
+        },
+      },
+      { $set: { "doc.lessons": "$lessons" } },
+      { $replaceRoot: { newRoot: "$doc" } },
+    ]);
+
+    // Map _id -> id so it matches your frontend interface.
+    const serializedCourses = courses.map((course) => ({
+      ...course,
+      id: course._id.toString(),
+      lessons: (course.lessons || []).map((lesson) => ({
+        ...lesson,
+        id: lesson._id?.toString?.() ?? lesson.id,
+      })),
+    }));
+
+    res.json({ courses: serializedCourses });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

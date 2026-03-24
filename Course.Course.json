@@ -1,0 +1,470 @@
+[{
+  "_id": {
+    "$oid": "660000000000000000000301"
+  },
+  "title": "IELTS Foundation Course",
+  "description": "Build a strong foundation for IELTS beginners.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "S",
+  "kindOfCourse": "IELTS",
+  "totalLessons": 3,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002001"
+      },
+      "courseId": "660000000000000000000301",
+      "title": "Introduction to IELTS",
+      "duration": 15,
+      "url": "",
+      "description": "Overview of IELTS exam structure.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002002"
+      },
+      "courseId": "660000000000000000000301",
+      "title": "Listening Basics",
+      "duration": 20,
+      "url": "",
+      "description": "Learn basic listening strategies.",
+      "order": 2
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002003"
+      },
+      "courseId": "660000000000000000000301",
+      "title": "Reading Basics",
+      "duration": 25,
+      "url": "",
+      "description": "Introduction to reading techniques.",
+      "order": 3
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-23T07:10:12.501Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000302"
+  },
+  "title": "TOEIC Preparation Course",
+  "description": "Prepare for TOEIC with practical lessons.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "Pres",
+  "kindOfCourse": "TOEIC",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002004"
+      },
+      "courseId": "660000000000000000000302",
+      "title": "TOEIC Overview",
+      "duration": 10,
+      "url": "",
+      "description": "Understand TOEIC exam format.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002005"
+      },
+      "courseId": "660000000000000000000302",
+      "title": "Listening Practice",
+      "duration": 30,
+      "url": "",
+      "description": "Practice listening section.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000303"
+  },
+  "title": "4 Skills English Course",
+  "description": "Improve listening, speaking, reading, writing skills.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "TC",
+  "kindOfCourse": "4SKILLS",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002006"
+      },
+      "courseId": "660000000000000000000303",
+      "title": "Speaking Practice",
+      "duration": 20,
+      "url": "",
+      "description": "Practice speaking skills.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002007"
+      },
+      "courseId": "660000000000000000000303",
+      "title": "Writing Practice",
+      "duration": 25,
+      "url": "",
+      "description": "Practice writing essays.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000304"
+  },
+  "title": "IELTS Listening Mastery",
+  "description": "Improve your IELTS listening skills step by step.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "Pres",
+  "kindOfCourse": "IELTS",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002008"
+      },
+      "courseId": "660000000000000000000304",
+      "title": "Listening Section 1",
+      "duration": 20,
+      "url": "",
+      "description": "Basic listening exercises.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002009"
+      },
+      "courseId": "660000000000000000000304",
+      "title": "Listening Section 2",
+      "duration": 25,
+      "url": "",
+      "description": "Advanced listening techniques.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000305"
+  },
+  "title": "IELTS Speaking Practice",
+  "description": "Boost your speaking confidence for IELTS.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "TC",
+  "kindOfCourse": "IELTS",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002010"
+      },
+      "courseId": "660000000000000000000305",
+      "title": "Part 1 Questions",
+      "duration": 15,
+      "url": "",
+      "description": "Basic speaking questions.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002011"
+      },
+      "courseId": "660000000000000000000305",
+      "title": "Part 2 Practice",
+      "duration": 20,
+      "url": "",
+      "description": "Cue card practice.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000306"
+  },
+  "title": "TOEIC Listening Intensive",
+  "description": "Master TOEIC listening with real practice.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "MTC",
+  "kindOfCourse": "TOEIC",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002012"
+      },
+      "courseId": "660000000000000000000306",
+      "title": "Short Conversations",
+      "duration": 20,
+      "url": "",
+      "description": "Practice short dialogues.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002013"
+      },
+      "courseId": "660000000000000000000306",
+      "title": "Long Talks",
+      "duration": 30,
+      "url": "",
+      "description": "Practice long conversations.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000307"
+  },
+  "title": "TOEIC Reading Strategies",
+  "description": "Learn effective reading strategies for TOEIC.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "Pres",
+  "kindOfCourse": "TOEIC",
+  "totalLessons": 1,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002014"
+      },
+      "courseId": "660000000000000000000307",
+      "title": "Reading Overview",
+      "duration": 15,
+      "url": "",
+      "description": "Intro to TOEIC reading.",
+      "order": 1
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000308"
+  },
+  "title": "VSTEP Writing Course",
+  "description": "Improve your VSTEP writing skills.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "TC",
+  "kindOfCourse": "VSTEP",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002015"
+      },
+      "courseId": "660000000000000000000308",
+      "title": "Essay Structure",
+      "duration": 25,
+      "url": "",
+      "description": "Learn essay format.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002016"
+      },
+      "courseId": "660000000000000000000308",
+      "title": "Practice Writing",
+      "duration": 30,
+      "url": "",
+      "description": "Practice essay writing.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000309"
+  },
+  "title": "VSTEP Speaking Course",
+  "description": "Improve speaking for VSTEP exam.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "S",
+  "kindOfCourse": "VSTEP",
+  "totalLessons": 1,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002017"
+      },
+      "courseId": "660000000000000000000309",
+      "title": "Speaking Practice",
+      "duration": 20,
+      "url": "",
+      "description": "Basic speaking training.",
+      "order": 1
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000310"
+  },
+  "title": "4 Skills Intermediate",
+  "description": "Improve all 4 English skills.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "MTC",
+  "kindOfCourse": "4SKILLS",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002018"
+      },
+      "courseId": "660000000000000000000310",
+      "title": "Listening",
+      "duration": 20,
+      "url": "",
+      "description": "Listening skills.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002019"
+      },
+      "courseId": "660000000000000000000310",
+      "title": "Speaking",
+      "duration": 25,
+      "url": "",
+      "description": "Speaking skills.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000311"
+  },
+  "title": "IELTS Writing Task 2",
+  "description": "Master IELTS writing task 2.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "TC",
+  "kindOfCourse": "IELTS",
+  "totalLessons": 1,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002020"
+      },
+      "courseId": "660000000000000000000311",
+      "title": "Essay Writing",
+      "duration": 30,
+      "url": "",
+      "description": "Essay techniques.",
+      "order": 1
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "660000000000000000000312"
+  },
+  "title": "IELTS Reading Intensive",
+  "description": "Advanced reading practice.",
+  "thumbnail": "https://placehold.co/600x400",
+  "level": "MTC",
+  "kindOfCourse": "IELTS",
+  "totalLessons": 2,
+  "lessons": [
+    {
+      "_id": {
+        "$oid": "660000000000000000002021"
+      },
+      "courseId": "660000000000000000000312",
+      "title": "Skimming",
+      "duration": 20,
+      "url": "",
+      "description": "Skimming techniques.",
+      "order": 1
+    },
+    {
+      "_id": {
+        "$oid": "660000000000000000002022"
+      },
+      "courseId": "660000000000000000000312",
+      "title": "Scanning",
+      "duration": 20,
+      "url": "",
+      "description": "Scanning techniques.",
+      "order": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-01T00:00:00.000Z"
+  }
+}]

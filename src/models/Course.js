@@ -8,11 +8,6 @@ const lessonSchema = new mongoose.Schema(
     duration: { type: Number, required: true }, // minutes
     url: String,
     description: String,
-    status: {
-      type: String,
-      enum: ["not-started", "completed"],
-      default: "not-started",
-    },
     order: { type: Number, required: true },
   },
   { _id: true }
@@ -35,12 +30,6 @@ const courseSchema = new mongoose.Schema(
       required: true,
     },
     totalLessons: { type: Number, required: true },
-    progress: { type: Number, required: true },
-    status: {
-      type: String,
-      enum: ["not-started", "in-progress", "completed"],
-      default: "not-started",
-    },
     lessons: { type: [lessonSchema], default: [] },
   },
   {
