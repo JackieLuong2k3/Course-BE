@@ -6,8 +6,8 @@ const {
   updateLessonStatus,
   deleteAllCourses,
   getLessonProgress,
-  updateLessonProgress,
   deleteLessonProgress,
+  updateCourseEnrollmentStatus,
 } = require("../controllers/courseController");
 const { getUserEnrolledCourses } = require("../controllers/userController");
 const { protect } = require("../middlewares/authMiddleware");
@@ -24,8 +24,8 @@ router.put("/:id/lessons/:lessonId/status", protect, updateLessonStatus);
 router.delete("/", deleteAllCourses);
 //get lessson progress
 router.get("/:id/lessons/:lessonId/progress", protect, getLessonProgress);
-//update lessson progress
-router.put("/:id/lessons/:lessonId/progress", protect, updateLessonProgress);
+//update course enrollment status
+router.put("/:id/status", protect, updateCourseEnrollmentStatus);
 //delete lessson progress
 router.delete("/:id/lessons/:lessonId/progress", protect, deleteLessonProgress);
 module.exports = router;

@@ -1,6 +1,8 @@
+const mongoose = require("mongoose");
 const User = require("../models/User");
 const Course = require("../models/Course");
 const LessonProgress = require("../models/LessonProgress");
+const Enrollment = require("../models/Enrollment");
 
 const createUser = async (req, res) => {
   try {
@@ -78,12 +80,50 @@ const getUserEnrolledCourses = async (req, res) => {
     // - LessonProgress._id (we insert progress documents keyed by lessonId)
     const courses = await Course.aggregate([
       { $match: { _id: { $in: courseIds } } },
+      {
+        $lookup: {
+          from: Enrollment.collection.name,
+          let: { courseId: "$_id" },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: ["$courseId", "$$courseId"] },
+                    { $eq: ["$userId", new mongoose.Types.ObjectId(req.user.id)] },
+                  ],
+                },
+              },
+            },
+          ],
+          as: "enrollmentData",
+        },
+      },
+      {
+        $set: {
+          enrollmentStatus: {
+            $ifNull: [{ $arrayElemAt: ["$enrollmentData.status", 0] }, "not-started"],
+          },
+        },
+      },
+      { $project: { enrollmentData: 0 } },
       { $unwind: "$lessons" },
       {
         $lookup: {
           from: LessonProgress.collection.name,
-          localField: "lessons._id",
-          foreignField: "_id",
+          let: { lessonId: "$lessons._id" },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: ["$lessonId", "$$lessonId"] },
+                    { $eq: ["$userId", new mongoose.Types.ObjectId(req.user.id)] }
+                  ]
+                }
+              }
+            }
+          ],
           as: "lessonProgress",
         },
       },
@@ -97,29 +137,7 @@ const getUserEnrolledCourses = async (req, res) => {
           },
         },
       },
-      {
-        $set: {
-          "lessons.progress": {
-            $switch: {
-              branches: [
-                {
-                  case: { $eq: ["$lessons.status", "not-started"] },
-                  then: 0,
-                },
-                {
-                  case: { $eq: ["$lessons.status", "in-progress"] },
-                  then: 50,
-                },
-                {
-                  case: { $eq: ["$lessons.status", "completed"] },
-                  then: 100,
-                },
-              ],
-              default: 0,
-            },
-          },
-        },
-      },
+
       { $project: { lessonProgress: 0 } },
       {
         $group: {

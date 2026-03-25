@@ -1,5 +1,6 @@
 const Course = require("../models/Course");
 const LessonProgress = require("../models/LessonProgress");
+const Enrollment = require("../models/Enrollment");
 
 const createCourse = async (req, res) => {
   try {
@@ -36,7 +37,7 @@ const getCourseById = async (req, res) => {
         if (req.user && req.user.id) {
           filter.userId = req.user.id;
         }
-        
+
         const progress = await LessonProgress.findOne(filter);
         return {
           ...lesson,
@@ -49,7 +50,7 @@ const getCourseById = async (req, res) => {
       ...course,
       lessons: lessonsWithProgress,
     };
-    
+
     res.json(courseData);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -167,6 +168,38 @@ const deleteAllCourses = async (req, res) => {
   }
 };
 
+// PUT /api/courses/:id/status
+const updateCourseEnrollmentStatus = async (req, res) => {
+  try {
+    const { id: courseId } = req.params;
+    const { status } = req.body;
+    const userId = req.user.id;
+    const validStatuses = ["not-started", "in-progress", "completed"];
+    if (!status || !validStatuses.includes(status)) {
+      return res.status(400).json({
+        message: "Invalid status. Expected one of: not-started, in-progress, completed",
+      });
+    }
+
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({ message: "Course not found" });
+    }
+
+    let enrollment = await Enrollment.findOne({ courseId, userId });
+    if (!enrollment) {
+      enrollment = new Enrollment({ courseId, userId, status });
+    } else {
+      enrollment.status = status;
+    }
+    await enrollment.save();
+
+    res.json({ message: "Update course enrollment status success", enrollment });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
 module.exports = {
   createCourse,
   getCourses,
@@ -176,4 +209,5 @@ module.exports = {
   getLessonProgress,
   updateLessonProgress,
   deleteLessonProgress,
+  updateCourseEnrollmentStatus,
 };
