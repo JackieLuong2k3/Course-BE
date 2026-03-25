@@ -21,11 +21,36 @@ const getCourses = async (_req, res) => {
 
 const getCourseById = async (req, res) => {
   try {
-    const course = await Course.findById(req.params.id);
+    // Sử dụng .lean() để chuyển Mongoose Document thành plain JS Object 
+    // nhằm dễ dàng đính kèm thêm field mới.
+    const course = await Course.findById(req.params.id).lean();
     if (!course) {
       return res.status(404).json({ message: "Course not found" });
     }
-    res.json(course);
+
+    // For loop qua từng lesson để lấy lessonProgress
+    const lessonsWithProgress = await Promise.all(
+      course.lessons.map(async (lesson) => {
+        const filter = { lessonId: lesson._id };
+        // Nếu route /:id được gắn thêm auth middleware (protect), sử dụng thêm userId
+        if (req.user && req.user.id) {
+          filter.userId = req.user.id;
+        }
+        
+        const progress = await LessonProgress.findOne(filter);
+        return {
+          ...lesson,
+          lessonProgress: progress || null
+        };
+      })
+    );
+
+    const courseData = {
+      ...course,
+      lessons: lessonsWithProgress,
+    };
+    
+    res.json(courseData);
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
@@ -36,7 +61,7 @@ const updateLessonStatus = async (req, res) => {
   try {
     const { id: courseId, lessonId } = req.params;
     const { status } = req.body;
-
+    const userId = req.user.id;
     const validStatuses = ["not-started", "in-progress", "completed"];
     if (!status || !validStatuses.includes(status)) {
       return res.status(400).json({
@@ -55,22 +80,26 @@ const updateLessonStatus = async (req, res) => {
       return res.status(404).json({ message: "Lesson not found" });
     }
 
-    lesson.status = status;
-    await course.save();
+    let progress = await LessonProgress.findOne({ lessonId, userId });
+    if (!progress) {
+      progress = new LessonProgress({ lessonId, userId, status });
+    } else {
+      progress.status = status;
+    }
+    await progress.save();
 
-    res.json({ message: "Update lesson status success", course });
+    res.json({ message: "Update lesson status success", progress });
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
 };
 
 // GET /api/courses/:id/lessons/:lessonId/progress
-// NOTE: Vì LessonProgress schema hiện chỉ có { status },
-// nên mình dùng `lessonId` làm `_id` của document LessonProgress.
 const getLessonProgress = async (req, res) => {
   try {
     const { lessonId } = req.params;
-    const progress = await LessonProgress.findById(lessonId);
+    const userId = req.user.id;
+    const progress = await LessonProgress.findOne({ lessonId, userId });
     if (!progress) {
       return res.status(404).json({ message: "Lesson progress not found" });
     }
@@ -85,6 +114,7 @@ const updateLessonProgress = async (req, res) => {
   try {
     const { lessonId } = req.params;
     const { status } = req.body;
+    const userId = req.user.id;
 
     const validStatuses = ["not-started", "in-progress", "completed"];
     if (!status || !validStatuses.includes(status)) {
@@ -94,10 +124,10 @@ const updateLessonProgress = async (req, res) => {
     }
 
     // Nếu không tồn tại thì tạo mới.
-    const progress = await LessonProgress.findByIdAndUpdate(
-      lessonId,
+    const progress = await LessonProgress.findOneAndUpdate(
+      { lessonId, userId },
       { status },
-      { new: true, upsert: true },
+      { new: true, upsert: true }
     );
 
     res.json({ message: "Update lesson progress success", progress });
@@ -110,7 +140,8 @@ const updateLessonProgress = async (req, res) => {
 const deleteLessonProgress = async (req, res) => {
   try {
     const { lessonId } = req.params;
-    const result = await LessonProgress.deleteOne({ _id: lessonId });
+    const userId = req.user.id;
+    const result = await LessonProgress.deleteOne({ lessonId, userId });
 
     res.json({
       message: "Delete lesson progress success",

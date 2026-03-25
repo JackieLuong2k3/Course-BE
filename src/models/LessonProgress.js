@@ -6,6 +6,16 @@ const STATUS_ENUM = ["not-started", "in-progress", "completed"];
 // `id` là virtual từ `_id` để match interface phía client.
 const lessonProgressSchema = new mongoose.Schema(
   {
+    lessonId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Lesson",
+      required: true,
+    },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
     status: {
       type: String,
       enum: STATUS_ENUM,

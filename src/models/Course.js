@@ -5,7 +5,7 @@ const lessonSchema = new mongoose.Schema(
     // interface: Lesson { id, courseId, ... }
     courseId: String,
     title: String,
-    duration: { type: Number, required: true }, // minutes
+    duration: { type: Number, required: true }, // seconds
     url: String,
     description: String,
     order: { type: Number, required: true },

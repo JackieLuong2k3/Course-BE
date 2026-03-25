@@ -2,9 +2,21 @@ const mongoose = require("mongoose");
 
 const STATUS_ENUM = ["not-started", "in-progress", "completed"];
 
-// Enrollment table chỉ giữ status theo id của document.
-// `id` là virtual từ `_id` để match interface phía client.
+
+
 const enrollmentSchema = new mongoose.Schema(
+  {
+    courseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Course",
+      required: true,
+    },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+  },
   {
     status: {
       type: String,

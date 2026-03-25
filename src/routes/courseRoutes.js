@@ -19,7 +19,7 @@ router.get("/", getCourses);
 router.get("/enrolled", protect, getUserEnrolledCourses);
 router.get("/:id", getCourseById);
 // update lesson status
-router.put("/:id/lessons/:lessonId/status",protect, updateLessonStatus);
+router.put("/:id/lessons/:lessonId/status", protect, updateLessonStatus);
 // delete many courses
 router.delete("/", deleteAllCourses);
 //get lessson progress
@@ -28,5 +28,4 @@ router.get("/:id/lessons/:lessonId/progress", protect, getLessonProgress);
 router.put("/:id/lessons/:lessonId/progress", protect, updateLessonProgress);
 //delete lessson progress
 router.delete("/:id/lessons/:lessonId/progress", protect, deleteLessonProgress);
-
 module.exports = router;
